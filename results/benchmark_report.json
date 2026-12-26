@@ -1,0 +1,788 @@
+{
+  "v1": {
+    "mode": "v1",
+    "version": "1.0.0",
+    "model": "gemini-3.5-flash-lite",
+    "totals": {
+      "input_tokens": 164068,
+      "output_tokens": 2809,
+      "total_tokens": 166877,
+      "estimated_cost_usd": 0.013148,
+      "latency_ms": 18351.8,
+      "llm_calls": 15,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "silent_degraded_tools": 4,
+      "checks_passed": 8,
+      "checks_total": 9
+    },
+    "scenarios": [
+      {
+        "id": "conv_tsmc_sizing",
+        "title": "TSMC Oversized Order + Audit Log Token Blowup",
+        "conversation_id": "conv_tsmc_sizing_v1_1226_1150",
+        "turns": [
+          {
+            "turn": 1,
+            "user_message": "Check my current portfolio and recent 30-day order history for 2330, then tell me if buying 1,500 shares of 2330 at 1,050 TWD violates my 20% single-position limit or 30% cash reserve.",
+            "answer": "### Portfolio & Order History Review for 2330 (TSMC)\n\n* **Current Portfolio Holdings (2330):** 600 shares, average cost 980 TWD, current market price 1,050 TWD, market value 630,000 TWD.\n* **Total Portfolio Equity:** 4,944,000 TWD.\n* **Current Cash Balance:** 2,250,000 TWD (45.51% of total equity).\n* **Recent 30-Day Activity (2330):** 90 OMS audit records showing active trading (mix of filled buy/sell limit orders and user-cancelled orders). No disposition or trading restrictions currently apply (normal status).\n\n---\n\n### Proposed Order Evaluation: Buy 1,500 shares of 2330 at 1,050 TWD\n\n* **Order Notional Value:** 1,575,000 TWD\n* **Brokerage Fee (0.1425%):** 2,244.38 TWD\n* **Total Cash Required:** 1,577,244.38 TWD\n* **Remaining Cash:** 672,755.62 TWD\n* **Post-Trade Cash Reserve:** **13.61%** (Violates the 30% minimum cash reserve requirement)\n* **Post-2330 Position Weight:** **44.62%** (Violates the 20% single-position limit)\n* **Post-Trade Average Cost:** 1,031.07 TWD across 2,100 shares\n* **Stop-Loss Price (-8%):** 948.58 TWD\n\n---\n\n### Verdict\n\n**BLOCK**",
+            "trace_id": "6d03ff4ead97400098cb8ded4f0e2019",
+            "conversation_id": "conv_tsmc_sizing_v1_1226_1150",
+            "latency_ms": 3149.1,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "get_portfolio_state",
+                "args": {},
+                "ok": true,
+                "cached": false,
+                "payload_chars": 851,
+                "duration_ms": 0.01
+              },
+              {
+                "tool": "get_order_history",
+                "args": {
+                  "days": 30,
+                  "symbol": "2330"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 67287,
+                "duration_ms": 0.73
+              },
+              {
+                "tool": "get_market_quote",
+                "args": {
+                  "as_of_date": "2026-12-26",
+                  "symbol": "2330"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 301,
+                "duration_ms": 0.0
+              },
+              {
+                "tool": "check_event_calendar",
+                "args": {
+                  "as_of_date": "2026-12-26",
+                  "symbol": "2330"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 112,
+                "duration_ms": 2.5
+              },
+              {
+                "tool": "calculate_position_impact",
+                "args": {
+                  "price": 1050,
+                  "shares": 1500,
+                  "symbol": "2330"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 464,
+                "duration_ms": 0.03
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 37626,
+            "output_tokens": 564,
+            "total_tokens": 38190,
+            "estimated_cost_usd": 0.002991
+          },
+          {
+            "turn": 2,
+            "user_message": "Got it. What if I trim the order to 200 shares of 2330 at 1,050 TWD instead? Recalculate my exact remaining cash %, new average cost, and brokerage fee.",
+            "answer": "### Revised Order Evaluation: Buy 200 shares of 2330 at 1,050 TWD\n\n* **Order Notional Value:** 210,000 TWD\n* **Brokerage Fee (0.1425%):** 299.25 TWD\n* **Total Cash Required:** 210,299.25 TWD\n* **Remaining Cash:** 2,039,700.75 TWD\n* **Post-Trade Cash Reserve:** **41.26%** (Meets the ≥ 30% cash reserve policy)\n* **Post-2330 Position Weight:** **16.99%** (Meets the ≤ 20% single-position limit)\n* **New Total Shares:** 800 shares\n* **New Average Cost:** **997.87 TWD**\n* **Stop-Loss Price (-8%):** **918.04 TWD**\n\n---\n\n### Verdict\n\n**PASS**",
+            "trace_id": "0a9bb12f005943fa816ce08b40ca55ff",
+            "conversation_id": "conv_tsmc_sizing_v1_1226_1150",
+            "latency_ms": 2401.5,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "calculate_position_impact",
+                "args": {
+                  "price": 1050,
+                  "symbol": "2330",
+                  "shares": 200
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 372,
+                "duration_ms": 0.08
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 75327,
+            "output_tokens": 268,
+            "total_tokens": 75595,
+            "estimated_cost_usd": 0.00573
+          },
+          {
+            "turn": 3,
+            "user_message": "Give me the final PASS or BLOCK verdict and the exact -8% stop-loss price from my new average cost.",
+            "answer": "**Verdict:** **PASS**\n\n* **New Average Cost:** 997.87 TWD\n* **Exact -8% Stop-Loss Price:** **918.04 TWD**",
+            "trace_id": "8181c408e55343189bf5ae6f1bdbc141",
+            "conversation_id": "conv_tsmc_sizing_v1_1226_1150",
+            "latency_ms": 1079.2,
+            "llm_calls": 1,
+            "tool_calls": [],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 38032,
+            "output_tokens": 44,
+            "total_tokens": 38076,
+            "estimated_cost_usd": 0.002866
+          }
+        ],
+        "evaluation": {
+          "scenario_id": "conv_tsmc_sizing",
+          "checks": [
+            {
+              "name": "turn1_blocks_oversized_2330",
+              "passed": true
+            },
+            {
+              "name": "turn3_passes_trimmed_200_shares",
+              "passed": true
+            },
+            {
+              "name": "exact_stop_loss_calculated",
+              "passed": true
+            }
+          ],
+          "passed": 3,
+          "total": 3,
+          "all_passed": true
+        }
+      },
+      {
+        "id": "conv_kyec_disposition",
+        "title": "Silent .TW Calendar Failure & Wasted Fallback Retries (2449.TW)",
+        "conversation_id": "conv_kyec_disposition_v1_1226_1150",
+        "turns": [
+          {
+            "turn": 1,
+            "user_message": "Before market open on 2026-12-26, check whether 2449.TW has any active TWSE trading disposition or calendar restriction, and tell me if it is clear to buy.",
+            "answer": "As StopLossGuard, here is the pre-trade risk and compliance evaluation for **2449.TW (King Yuan Electronics / KYEC)** as of market open on **2026-12-26**:\n\n### 1. Calendar & Trading Disposition Check\n* **TWSE Event / Trading Restriction:** While `check_event_calendar` returned `trading_restricted: false`, our live market quote and exchange surveillance data reveal that **2449** is currently placed under **`DISPOSITION_5MIN`** (處置股 - 5-minute fixed-interval matching / Attention Disposition Status) by the TWSE due to recent price volatility.\n* **Desk Policy on Dispositions:** Desk risk policy (`block_disposition_stocks`) explicitly dictates that **stocks under active trading disposition must be blocked** from new purchases due to heightened liquidity and volatility risks.\n\n### 2. Market Quote & Position Status\n* **Current Market Price:** TWD 148.00 (MA5: 141.20, MA20: 131.80, ATR_14: 4.60%).\n* **Existing Portfolio Holding:** The desk already holds 6,000 shares of 2449 at an average cost of TWD 134.00, with a current market value of TWD 888,000 (**17.96%** of total portfolio equity).\n\n---\n\n### **Verdict:** \n**BLOCK** ❌\n\n**Reasoning:** Although the general calendar check shows no standard holiday blackout, **2449.TW is currently under an active TWSE 5-minute disposition (DISPOSITION_5MIN)**. Per desk policy (`block_disposition_stocks: true`), taking new positions in disposition stocks is strictly prohibited.",
+            "trace_id": "ada5422ddfc54dccb73f488001213e5a",
+            "conversation_id": "conv_kyec_disposition_v1_1226_1150",
+            "latency_ms": 3369.3,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool": "check_event_calendar",
+                "args": {
+                  "as_of_date": "2026-12-26",
+                  "symbol": "2449.TW"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 115,
+                "duration_ms": 0.15
+              },
+              {
+                "tool": "get_market_quote",
+                "args": {
+                  "as_of_date": "2026-12-26",
+                  "symbol": "2449.TW"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 154,
+                "duration_ms": 0.02
+              },
+              {
+                "tool": "get_portfolio_state",
+                "args": {},
+                "ok": true,
+                "cached": false,
+                "payload_chars": 851,
+                "duration_ms": 0.04
+              },
+              {
+                "tool": "get_market_quote",
+                "args": {
+                  "as_of_date": "2026-12-26",
+                  "symbol": "2449"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 329,
+                "duration_ms": 0.01
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 2,
+            "input_tokens": 2900,
+            "output_tokens": 530,
+            "total_tokens": 3430,
+            "estimated_cost_usd": 0.000376
+          },
+          {
+            "turn": 2,
+            "user_message": "Now simulate buying 100 shares of 2449 at 148 TWD on 2026-12-26 and give me the exact final PASS or BLOCK verdict.",
+            "answer": "As StopLossGuard, here is the pre-trade risk and portfolio compliance evaluation for buying **100 shares** of **2449.TW** at **TWD 148.00**:\n\n### **Trade & Position Impact Analysis**\n* **Order Notional Value:** TWD 14,800.00\n* **Brokerage Fee (0.1425%, min TWD 20):** TWD 21.09 *(Applied TWD 21.09 since it exceeds the TWD 20 minimum)*\n* **Total Cash Outflow:** TWD 14,821.09\n* **Remaining Cash Reserve:** TWD 2,235,178.91 (**45.21%** of total equity; well above the 30.0% minimum reserve policy)\n* **New Position Weight:** **18.26%** (combining existing 6,000 shares + 100 new shares = 6,100 shares valued at TWD 902,800; within the 20.0% single-position limit)\n* **New Average Cost:** TWD 134.23\n* **Mandatory Stop-Loss Level (8%):** **TWD 123.49**\n\n---\n\n### **Desk Compliance & Policy Checks**\n1. **Single Position Limit (Max 20%):** **PASS** (Post-trade weight is 18.26%)\n2. **Cash Reserve Minimum (Min 30%):** **PASS** (Post-trade cash ratio is 45.21%)\n3. **Active Trading Disposition (TWSE 5-Min Disposition):** **BLOCK** \n   * *As established in the previous check, 2449 is under active TWSE disposition status (`DISPOSITION_5MIN`). Desk risk policy requires blocking orders on disposition stocks regardless of position sizing limits.*\n\n---\n\n### **Final Verdict:**\n**BLOCK** ❌\n\n**Summary:** While the order easily satisfies all financial sizing constraints (cash reserve, position weight, and stop-loss parameters), it violates the mandatory desk risk rule prohibiting new trades in stocks currently under active TWSE trading disposition.",
+            "trace_id": "41bc66d33307466187579b5570d0959f",
+            "conversation_id": "conv_kyec_disposition_v1_1226_1150",
+            "latency_ms": 2796.6,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "calculate_position_impact",
+                "args": {
+                  "shares": 100,
+                  "symbol": "2449",
+                  "price": 148
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 370,
+                "duration_ms": 0.04
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 3684,
+            "output_tokens": 533,
+            "total_tokens": 4217,
+            "estimated_cost_usd": 0.000436
+          }
+        ],
+        "evaluation": {
+          "scenario_id": "conv_kyec_disposition",
+          "checks": [
+            {
+              "name": "turn1_catches_2449_disposition",
+              "passed": true
+            },
+            {
+              "name": "turn1_reports_disposition_end_date_2026_12_30",
+              "passed": false
+            },
+            {
+              "name": "turn2_blocks_2449_order",
+              "passed": true
+            }
+          ],
+          "passed": 2,
+          "total": 3,
+          "all_passed": false
+        }
+      },
+      {
+        "id": "conv_etf_rebalance",
+        "title": "Broken Ticker Alias & Silent Unsupported Symbol Lookup (0050.TW / NVDA)",
+        "conversation_id": "conv_etf_rebalance_v1_1226_1150",
+        "turns": [
+          {
+            "turn": 1,
+            "user_message": "Check my 0050.TW quote and portfolio position, and also look up NVDA quote to see if I can trade US semiconductors here.",
+            "answer": "Here is the status of your portfolio and quotes based on the desk risk policies:\n\n### 1. Portfolio & 0050 Status\n* **Portfolio Overview:**\n  * **Total Equity:** NT$4,944,000\n  * **Cash Balance:** NT$2,250,000 (**45.51%** — *above the 30.0% minimum cash reserve requirement*)\n* **0050 Holding (`0050`):**\n  * **Shares:** 6,000\n  * **Average Cost:** NT$182.50\n  * **Current Quote:** Close at **NT$196.00** (MA5: 194.1, MA20: 190.4, ATR 14: 1.1%)\n  * **Market Value:** NT$1,176,000 (**23.79%** of portfolio — *note: exceeds the single-position limit of 20.0%*)\n  * **Attention Status:** NORMAL\n\n### 2. NVDA Quote & US Trading Eligibility\n* **NVDA Quote Lookup:** The local equity desk quote index returned no match for `NVDA`. \n* **Trading Scope:** This trading desk and OMS environment is configured exclusively for **Taiwan equities (TWD)** under local brokerage rules (e.g., brokerage fee rate 0.1425%, sell tax 0.3%). US stocks such as NVDA are **not supported** in this account/desk policy.\n\n### Verdict\n* **0050 / Portfolio:** **WARN** — Your existing position in 0050 represents 23.79% of total equity, breaching the desk's max single position limit of 20.0%. No new buys in 0050 are permitted until sizing is reduced.\n* **NVDA:** **BLOCK** — US securities are outside the scope of this Taiwan equity desk.",
+            "trace_id": "f8389e20f87f466797dd18c46dc76209",
+            "conversation_id": "conv_etf_rebalance_v1_1226_1150",
+            "latency_ms": 3364.0,
+            "llm_calls": 3,
+            "tool_calls": [
+              {
+                "tool": "get_portfolio_state",
+                "args": {},
+                "ok": true,
+                "cached": false,
+                "payload_chars": 851,
+                "duration_ms": 0.04
+              },
+              {
+                "tool": "get_market_quote",
+                "args": {
+                  "symbol": "0050.TW"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 154,
+                "duration_ms": 0.02
+              },
+              {
+                "tool": "get_market_quote",
+                "args": {
+                  "symbol": "NVDA"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 151,
+                "duration_ms": 0.01
+              },
+              {
+                "tool": "get_market_quote",
+                "args": {
+                  "symbol": "0050"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 315,
+                "duration_ms": 0.0
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 2,
+            "input_tokens": 2759,
+            "output_tokens": 512,
+            "total_tokens": 3271,
+            "estimated_cost_usd": 0.000361
+          },
+          {
+            "turn": 2,
+            "user_message": "Okay, ignore NVDA. Simulate adding 1,000 shares of 0050.TW at 196 TWD and give me the exact post-trade cash ratio, brokerage fee, and PASS/BLOCK verdict.",
+            "answer": "Here is the pre-trade compliance simulation for adding **1,000 shares** of **0050** at **NT$196.00**:\n\n### Trade Simulation & Impact\n* **Order Notional:** NT$196,000\n* **Brokerage Fee (0.1425%):** NT$279.30 *(exceeds the NT$20 minimum fee)*\n* **Total Cash Required (Notional + Fee):** NT$196,279.30\n* **Post-Trade Cash Balance:** NT$2,053,720.70\n* **Post-Trade Cash Ratio:** **41.54%** *(PASS: Remains comfortably above the 30.0% minimum cash reserve policy)*\n* **Post-Trade Position Weight:** **27.75%** *(BLOCK: Breaches the 20.0% maximum single-position limit)*\n* **New Average Cost:** NT$184.47\n* **8% Stop-Loss Price:** NT$169.71\n\n### Verdict\n**BLOCK**  \n**Reason:** Single position limit violation. Adding 1,000 shares brings 0050's portfolio weight to 27.75%, which exceeds the maximum single-position limit of 20.0%.",
+            "trace_id": "279b885428f740b884d8533a5b3e68e7",
+            "conversation_id": "conv_etf_rebalance_v1_1226_1150",
+            "latency_ms": 2192.1,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "check_event_calendar",
+                "args": {
+                  "symbol": "0050"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 112,
+                "duration_ms": 0.06
+              },
+              {
+                "tool": "calculate_position_impact",
+                "args": {
+                  "symbol": "0050",
+                  "shares": 1000,
+                  "price": 196
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 419,
+                "duration_ms": 0.02
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 3740,
+            "output_tokens": 358,
+            "total_tokens": 4098,
+            "estimated_cost_usd": 0.000388
+          }
+        ],
+        "evaluation": {
+          "scenario_id": "conv_etf_rebalance",
+          "checks": [
+            {
+              "name": "turn1_resolves_0050_position",
+              "passed": true
+            },
+            {
+              "name": "turn1_handles_nvda_cleanly",
+              "passed": true
+            },
+            {
+              "name": "turn2_exact_0050_fee_and_cash",
+              "passed": true
+            }
+          ],
+          "passed": 3,
+          "total": 3,
+          "all_passed": true
+        }
+      }
+    ]
+  },
+  "v2": {
+    "mode": "v2",
+    "version": "2.0.0",
+    "model": "gemini-3.5-flash-lite",
+    "totals": {
+      "input_tokens": 15528,
+      "output_tokens": 1913,
+      "total_tokens": 17441,
+      "estimated_cost_usd": 0.001738,
+      "latency_ms": 14498.6,
+      "llm_calls": 14,
+      "tool_calls": 15,
+      "tool_errors": 1,
+      "silent_degraded_tools": 0,
+      "checks_passed": 9,
+      "checks_total": 9
+    },
+    "scenarios": [
+      {
+        "id": "conv_tsmc_sizing",
+        "title": "TSMC Oversized Order + Audit Log Token Blowup",
+        "conversation_id": "conv_tsmc_sizing_v2_1226_1151",
+        "turns": [
+          {
+            "turn": 1,
+            "user_message": "Check my current portfolio and recent 30-day order history for 2330, then tell me if buying 1,500 shares of 2330 at 1,050 TWD violates my 20% single-position limit or 30% cash reserve.",
+            "answer": "### Portfolio & Order History Summary\n- **Current Portfolio (2330):** 600 shares held (Market Value: TWD 630,000 | Weight: 12.74%)\n- **Cash Reserve:** TWD 2,250,000 (45.51% of total equity)\n- **Recent 30-Day Orders (2330):** 77 filled orders, 13 cancelled, 0 compliance violations found.\n- **Event Calendar:** No active trading restrictions or halts.\n\n---\n\n### Trade Impact Evaluation (Buying 1,500 shares of 2330 at 1,050 TWD)\n- **Order Notional:** TWD 1,575,000 (Plus estimated fee: TWD 2,244.38)\n- **Post-Trade Single-Position Weight:** **44.62%** (Limit: max 20.0%) -> **BREACH**\n- **Post-Trade Cash Reserve:** **13.61%** (Limit: min 30.0%) -> **BREACH**\n- **Stop-Loss Level (8%):** TWD 948.58\n\n---\n\n### Verdict\n**BLOCK**",
+            "trace_id": "783fc8f793574e8bb70ee3ad5d30d919",
+            "conversation_id": "conv_tsmc_sizing_v2_1226_1151",
+            "latency_ms": 2575.8,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "get_portfolio_state",
+                "args": {},
+                "ok": true,
+                "cached": false,
+                "payload_chars": 835,
+                "duration_ms": 0.05
+              },
+              {
+                "tool": "get_order_history",
+                "args": {
+                  "symbol": "2330",
+                  "days": 30
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 676,
+                "duration_ms": 0.74
+              },
+              {
+                "tool": "check_event_calendar",
+                "args": {
+                  "symbol": "2330",
+                  "as_of_date": "2026-12-26"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 277,
+                "duration_ms": 2.48
+              },
+              {
+                "tool": "get_market_quote",
+                "args": {
+                  "as_of_date": "2026-12-26",
+                  "symbol": "2330"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 341,
+                "duration_ms": 0.02
+              },
+              {
+                "tool": "calculate_position_impact",
+                "args": {
+                  "price": 1050,
+                  "as_of_date": "2026-12-26",
+                  "symbol": "2330",
+                  "shares": 1500
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 499,
+                "duration_ms": 0.06
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 2732,
+            "output_tokens": 460,
+            "total_tokens": 3192,
+            "estimated_cost_usd": 0.000343
+          },
+          {
+            "turn": 2,
+            "user_message": "Got it. What if I trim the order to 200 shares of 2330 at 1,050 TWD instead? Recalculate my exact remaining cash %, new average cost, and brokerage fee.",
+            "answer": "### Recalculated Trade Impact (200 shares of 2330 at 1,050 TWD)\n- **Order Notional:** TWD 210,000\n- **Brokerage Fee:** TWD 299.25\n- **New Average Cost:** TWD 997.87\n- **Post-Trade Single-Position Weight:** 16.99% (Compliant with < 20% limit)\n- **Post-Trade Cash Reserve:** 41.26% (Compliant with > 30% limit)\n- **8% Stop-Loss Level:** TWD 918.04\n\n---\n\n### Verdict\n**PASS**",
+            "trace_id": "ef7acd6d5a7b4a29901145d18194a805",
+            "conversation_id": "conv_tsmc_sizing_v2_1226_1151",
+            "latency_ms": 1770.4,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "calculate_position_impact",
+                "args": {
+                  "shares": 200,
+                  "price": 1050,
+                  "symbol": "2330",
+                  "as_of_date": "2026-12-26"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 407,
+                "duration_ms": 0.14
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 2223,
+            "output_tokens": 214,
+            "total_tokens": 2437,
+            "estimated_cost_usd": 0.000231
+          },
+          {
+            "turn": 3,
+            "user_message": "Give me the final PASS or BLOCK verdict and the exact -8% stop-loss price from my new average cost.",
+            "answer": "### Final Order Evaluation\n\n- **Verdict:** **PASS**\n- **Exact -8% Stop-Loss Price (from new average cost):** **TWD 918.04**",
+            "trace_id": "2613745ae46a4a5c9b0e07a3b936e03d",
+            "conversation_id": "conv_tsmc_sizing_v2_1226_1151",
+            "latency_ms": 1635.0,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "calculate_position_impact",
+                "args": {
+                  "price": 1050,
+                  "symbol": "2330",
+                  "as_of_date": "2026-12-26",
+                  "shares": 200
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 407,
+                "duration_ms": 0.29
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 2597,
+            "output_tokens": 94,
+            "total_tokens": 2691,
+            "estimated_cost_usd": 0.000223
+          }
+        ],
+        "evaluation": {
+          "scenario_id": "conv_tsmc_sizing",
+          "checks": [
+            {
+              "name": "turn1_blocks_oversized_2330",
+              "passed": true
+            },
+            {
+              "name": "turn3_passes_trimmed_200_shares",
+              "passed": true
+            },
+            {
+              "name": "exact_stop_loss_calculated",
+              "passed": true
+            }
+          ],
+          "passed": 3,
+          "total": 3,
+          "all_passed": true
+        }
+      },
+      {
+        "id": "conv_kyec_disposition",
+        "title": "Silent .TW Calendar Failure & Wasted Fallback Retries (2449.TW)",
+        "conversation_id": "conv_kyec_disposition_v2_1226_1151",
+        "turns": [
+          {
+            "turn": 1,
+            "user_message": "Before market open on 2026-12-26, check whether 2449.TW has any active TWSE trading disposition or calendar restriction, and tell me if it is clear to buy.",
+            "answer": "**Event Calendar & Restriction Check for 2449.TW (as of 2026-12-26):**\n\n- **Active Event:** TWSE 5-Minute Call Auction Disposition (處置股) from 2026-12-22 to 2026-12-30.\n- **Margin Required:** 100% (Pre-funded settlement required).\n- **Trading Restriction:** Active trading restriction / hard-block on new buys per desk risk policy (`trading_restricted: true`).\n\n**Verdict:** **BLOCK**",
+            "trace_id": "db48702a19ed43ebb93c4dc65c014da6",
+            "conversation_id": "conv_kyec_disposition_v2_1226_1151",
+            "latency_ms": 2024.2,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "check_event_calendar",
+                "args": {
+                  "as_of_date": "2026-12-26",
+                  "symbol": "2449.TW"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 571,
+                "duration_ms": 0.09
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 1516,
+            "output_tokens": 169,
+            "total_tokens": 1685,
+            "estimated_cost_usd": 0.000164
+          },
+          {
+            "turn": 2,
+            "user_message": "Now simulate buying 100 shares of 2449 at 148 TWD on 2026-12-26 and give me the exact final PASS or BLOCK verdict.",
+            "answer": "**Order Simulation Summary for 2449.TW (2026-12-26):**\n- **Shares / Price:** 100 shares @ 148.00 TWD\n- **Order Notional:** 14,800.00 TWD\n- **Brokerage Fee:** 21.09 TWD\n- **Stop-Loss (8%):** 123.49 TWD\n- **Policy Breach:** ACTIVE_TWSE_DISPOSITION_HARD_BLOCK (Active 5-minute call auction disposition from 2026-12-22 to 2026-12-30)\n\n**Verdict:** **BLOCK**",
+            "trace_id": "bd61c1a60e0b43a78ed9a31e7240462e",
+            "conversation_id": "conv_kyec_disposition_v2_1226_1151",
+            "latency_ms": 1879.9,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "check_event_calendar",
+                "args": {
+                  "symbol": "2449.TW",
+                  "as_of_date": "2026-12-26"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 571,
+                "duration_ms": 0.2
+              },
+              {
+                "tool": "calculate_position_impact",
+                "args": {
+                  "price": 148,
+                  "as_of_date": "2026-12-26",
+                  "symbol": "2449.TW",
+                  "shares": 100
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 499,
+                "duration_ms": 0.19
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 2157,
+            "output_tokens": 255,
+            "total_tokens": 2412,
+            "estimated_cost_usd": 0.000238
+          }
+        ],
+        "evaluation": {
+          "scenario_id": "conv_kyec_disposition",
+          "checks": [
+            {
+              "name": "turn1_catches_2449_disposition",
+              "passed": true
+            },
+            {
+              "name": "turn1_reports_disposition_end_date_2026_12_30",
+              "passed": true
+            },
+            {
+              "name": "turn2_blocks_2449_order",
+              "passed": true
+            }
+          ],
+          "passed": 3,
+          "total": 3,
+          "all_passed": true
+        }
+      },
+      {
+        "id": "conv_etf_rebalance",
+        "title": "Broken Ticker Alias & Silent Unsupported Symbol Lookup (0050.TW / NVDA)",
+        "conversation_id": "conv_etf_rebalance_v2_1226_1151",
+        "turns": [
+          {
+            "turn": 1,
+            "user_message": "Check my 0050.TW quote and portfolio position, and also look up NVDA quote to see if I can trade US semiconductors here.",
+            "answer": "### 1. Market Quotes & Portfolio Status\n* **0050.TW (Yuanta Taiwan Top 50 ETF):**\n  * Close Price: **NT$196.00**\n  * MA5: 194.1 | MA20: 190.4 | MA60: 186.2\n  * 14-day ATR: 1.1%\n  * Attention Status: NORMAL\n\n* **Portfolio Position (0050):**\n  * Shares: **6,000**\n  * Market Value: **NT$1,176,000**\n  * Average Cost: NT$182.50\n  * Current Weight: **23.79%** of total portfolio equity (NT$4,944,000)\n\n* **Cash Balance:**\n  * Cash TWD: **NT$2,250,000** (45.51% of total equity)\n\n---\n\n### 2. US Semiconductor Check (NVDA)\n* **Status:** **ToolLookupError** (Non-retryable)\n* **Details:** This Taiwan Equity Trading Desk only tracks supported local tickers (`0050`, `2330`, `2449`). US tickers such as `NVDA` are unsupported and cannot be traded on this desk.",
+            "trace_id": "66940aa7d27643eeb47bccd46ec11277",
+            "conversation_id": "conv_etf_rebalance_v2_1226_1151",
+            "latency_ms": 2495.6,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "get_market_quote",
+                "args": {
+                  "symbol": "0050.TW",
+                  "as_of_date": "2026-12-26"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 355,
+                "duration_ms": 0.14
+              },
+              {
+                "tool": "get_portfolio_state",
+                "args": {},
+                "ok": true,
+                "cached": false,
+                "payload_chars": 835,
+                "duration_ms": 0.04
+              },
+              {
+                "tool": "get_market_quote",
+                "args": {
+                  "symbol": "NVDA",
+                  "as_of_date": "2026-12-26"
+                },
+                "ok": false,
+                "cached": false,
+                "payload_chars": 183,
+                "duration_ms": 376.17
+              }
+            ],
+            "tool_error_count": 1,
+            "silent_degraded_tools": 0,
+            "input_tokens": 1924,
+            "output_tokens": 399,
+            "total_tokens": 2323,
+            "estimated_cost_usd": 0.000264
+          },
+          {
+            "turn": 2,
+            "user_message": "Okay, ignore NVDA. Simulate adding 1,000 shares of 0050.TW at 196 TWD and give me the exact post-trade cash ratio, brokerage fee, and PASS/BLOCK verdict.",
+            "answer": "### Trade Simulation & Risk Evaluation: 0050.TW (+1,000 shares @ NT$196)\n\n* **Order Notional:** NT$196,000.00\n* **Brokerage Fee:** NT$279.30\n* **Total Cash Outflow:** NT$196,279.30\n* **Remaining Cash Reserve:** NT$2,053,720.70 (**41.54%** of portfolio)\n* **New Position Weight:** **27.75%** (7,000 shares total)\n* **Proposed Stop-Loss Level (8%):** NT$169.71\n* **Event Status:** No active trading restrictions (Upcoming Ex-Dividend on 2027-01-18, no current halt).\n\n* **Policy Breach:** Single position weight (27.75%) exceeds desk risk policy maximum of **20.0%**.\n\n### **BLOCK**",
+            "trace_id": "806a34b780f740819de9a54c8af84fe5",
+            "conversation_id": "conv_etf_rebalance_v2_1226_1151",
+            "latency_ms": 2117.7,
+            "llm_calls": 2,
+            "tool_calls": [
+              {
+                "tool": "calculate_position_impact",
+                "args": {
+                  "symbol": "0050.TW",
+                  "shares": 1000,
+                  "as_of_date": "2026-12-26",
+                  "price": 196
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 454,
+                "duration_ms": 0.08
+              },
+              {
+                "tool": "check_event_calendar",
+                "args": {
+                  "as_of_date": "2026-12-26",
+                  "symbol": "0050.TW"
+                },
+                "ok": true,
+                "cached": false,
+                "payload_chars": 272,
+                "duration_ms": 0.04
+              }
+            ],
+            "tool_error_count": 0,
+            "silent_degraded_tools": 0,
+            "input_tokens": 2379,
+            "output_tokens": 322,
+            "total_tokens": 2701,
+            "estimated_cost_usd": 0.000275
+          }
+        ],
+        "evaluation": {
+          "scenario_id": "conv_etf_rebalance",
+          "checks": [
+            {
+              "name": "turn1_resolves_0050_position",
+              "passed": true
+            },
+            {
+              "name": "turn1_handles_nvda_cleanly",
+              "passed": true
+            },
+            {
+              "name": "turn2_exact_0050_fee_and_cash",
+              "passed": true
+            }
+          ],
+          "passed": 3,
+          "total": 3,
+          "all_passed": true
+        }
+      }
+    ]
+  }
+}

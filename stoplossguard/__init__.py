@@ -1,0 +1,1 @@
+"""StopLossGuard package."""
