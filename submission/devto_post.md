@@ -22,12 +22,12 @@ tags: devchallenge, sentrychallenge, ai, python
 
 ## Demo
 
-- **Interactive Side-by-Side Trace Benchmark Viewer (Static Web Demo):** `[LINK_TO_YOUR_GITHUB_PAGES_OR_DEMO_URL]` *(generated from `docs/index.html` using the real `results/benchmark_report.json` run)*
+- **Interactive Side-by-Side Trace Benchmark Viewer (Static Web Demo):** [https://chen-cu.github.io/stoplossguard-sentry-tracing/](https://chen-cu.github.io/stoplossguard-sentry-tracing/) *(generated from `docs/index.html` using the real `results/benchmark_report.json` run)*
 - **Local Live Agent Runner:** Run `python demo_server.py` and open `http://127.0.0.1:8765` to compare `v1.0.0` vs `v2.0.0` side-by-side and send live prompts that stream directly to Sentry with their returned Trace IDs.
 
 ## Code
 
-- **Public Repository (MIT License):** `[LINK_TO_YOUR_GITHUB_REPO]`
+- **Public Repository (MIT License):** [https://github.com/chen-cu/stoplossguard-sentry-tracing](https://github.com/chen-cu/stoplossguard-sentry-tracing)
 - **Reproduce in 2 commands:**
   ```bash
   pip install -r requirements.txt
@@ -147,22 +147,20 @@ In plain terminal logs, `v1.0.0` looked completely healthy: every HTTP call retu
 
 ## Traces and Screenshots
 
-> *(Upload the 5 PNG files from `submission/screenshots/` into the DEV.to editor and replace the filenames below with the uploaded DEV image URLs.)*
-
 1. **Sentry AI Agents Overview (`01_ai_agents_overview.png`)** — Shows the massive `~170K` token and cost spike from `stoplossguard@1.0.0` right next to the tiny `~17K` bar from `stoplossguard@2.0.0` across `gemini-3.5-flash-lite`.
-   ![Sentry AI Agents Overview](screenshots/01_ai_agents_overview.png)
+   ![Sentry AI Agents Overview](https://raw.githubusercontent.com/chen-cu/stoplossguard-sentry-tracing/main/submission/screenshots/01_ai_agents_overview.png)
 
 2. **Sentry AI Agents Tool Details (`02_ai_agents_tools.png`)** — Shows tool call distribution across `calculate_position_impact`, `get_market_quote`, and `check_event_calendar`, alongside `Tool Errors: 1` accurately flagging the `NVDA` `ToolLookupError` in `v2.0.0`.
-   ![Sentry AI Agents Tool Details](screenshots/02_ai_agents_tools.png)
+   ![Sentry AI Agents Tool Details](https://raw.githubusercontent.com/chen-cu/stoplossguard-sentry-tracing/main/submission/screenshots/02_ai_agents_tools.png)
 
-3. **v1.0.0 Token Snowball Trace Waterfall (`03_v1_token_explosion_trace.png` — Trace `0a9bb12f005943fa816ce08b40ca55ff`)** — Turn 2 of `conv_tsmc_sizing` (`release 1.0.0`, `env benchmark-v1`, `Issues: 0`): two `gen_ai.chat` spans re-sending Turn 1's 67 KB raw audit blob and burning **75,327 input tokens** for one math tool call.
-   ![v1 Token Explosion Trace](screenshots/03_v1_token_explosion_trace.png)
+3. **v1.0.0 Token Snowball Agent Activity (`03_v1_token_explosion_trace.png` — Trace `0a9bb12f005943fa816ce08b40ca55ff`)** — Turn 2 of `conv_tsmc_sizing` (`release 1.0.0`, `env benchmark-v1`, `Issues: 0`): two `gen_ai.chat` spans (`37K` + `38K` = **75K tokens**) re-sending Turn 1's 67 KB raw audit blob just to run one 372-byte math tool call.
+   ![v1 Token Explosion Trace](https://raw.githubusercontent.com/chen-cu/stoplossguard-sentry-tracing/main/submission/screenshots/03_v1_token_explosion_trace.png)
 
-4. **v2.0.0 Broken Tool Call Caught in Trace Waterfall (`04_v2_broken_tool_error_trace.png` — Trace `66940aa7d27643eeb47bccd46ec11277`)** — Turn 1 of `conv_etf_rebalance` (`release 2.0.0`, `env benchmark-v2`, `Issues: 1`): `0050.TW` succeeds on the first try (`0.46ms`), while `NVDA` surfaces cleanly as a red error span on `gen_ai.execute_tool — execute_tool get_market_quote` with a linked Sentry Issue.
-   ![v2 Broken Tool Error Trace](screenshots/04_v2_broken_tool_error_trace.png)
+4. **v2.0.0 Broken Tool Call Caught in Agent Activity (`04_v2_broken_tool_error_trace.png` — Trace `66940aa7d27643eeb47bccd46ec11277`)** — Turn 1 of `conv_etf_rebalance` (`release 2.0.0`, `env benchmark-v2`, `Issues: 1`): `0050.TW` succeeds on the first try (`0.46ms`), while `NVDA` surfaces cleanly as a red error span on `get_market_quote` with a linked Sentry Issue — total turn tokens down to **2.3K**.
+   ![v2 Broken Tool Error Trace](https://raw.githubusercontent.com/chen-cu/stoplossguard-sentry-tracing/main/submission/screenshots/04_v2_broken_tool_error_trace.png)
 
 5. **Sentry Conversations View (`05_conversations_view.png`)** — Multi-turn sessions grouped automatically via `gen_ai.conversation.id` (`conv_etf_rebalance_v2_1226_1151`, `conv_kyec_disposition_v2_1226_1151`, etc.), showing total timespan, message count, linked errors, cost, and tools used per session.
-   ![Sentry Conversations View](screenshots/05_conversations_view.png)
+   ![Sentry Conversations View](https://raw.githubusercontent.com/chen-cu/stoplossguard-sentry-tracing/main/submission/screenshots/05_conversations_view.png)
 
 ## Bonus
 
